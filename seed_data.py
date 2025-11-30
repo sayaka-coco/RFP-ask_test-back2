@@ -58,6 +58,13 @@ def seed_database():
             },
             {
                 "id": str(uuid.uuid4()),
+                "email": "admin@example.com",
+                "password": "admin123",
+                "role": 2,  # Admin
+                "has_google": False
+            },
+            {
+                "id": str(uuid.uuid4()),
                 "email": "student3.google@example.com",
                 "password": None,  # Google-only user
                 "role": 0,  # Student
@@ -117,6 +124,11 @@ def seed_database():
         print("  Email: teacher1@example.com")
         print("  Password: password123")
         print("  Role: Teacher (1)")
+        print()
+        print("Admin:")
+        print("  Email: admin@example.com")
+        print("  Password: admin123")
+        print("  Role: Admin (2)")
         print()
         print("\n--- Google OAuth Users (for testing) ---")
         print("Student 3:")

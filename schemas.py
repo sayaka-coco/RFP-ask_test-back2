@@ -15,11 +15,38 @@ class UserCreate(UserBase):
 
 class UserResponse(UserBase):
     id: str
+    name: Optional[str] = None
+    class_name: Optional[str] = None
     is_active: bool
     created_at: datetime
 
     class Config:
         from_attributes = True
+
+
+class UserCreateRequest(BaseModel):
+    """Schema for admin creating new users"""
+    email: EmailStr
+    password: str
+    name: str
+    role: int  # 0: Student, 1: Teacher, 2: Admin
+    class_name: Optional[str] = None  # Only for students
+
+
+class UserCreateGoogleRequest(BaseModel):
+    """Schema for admin adding Google OAuth users"""
+    email: EmailStr
+    name: str
+    role: int  # 0: Student, 1: Teacher, 2: Admin
+    class_name: Optional[str] = None  # Only for students
+
+
+class UserUpdateRequest(BaseModel):
+    """Schema for admin updating user information"""
+    name: Optional[str] = None
+    role: Optional[int] = None
+    class_name: Optional[str] = None
+    is_active: Optional[bool] = None
 
 
 # Login Schemas

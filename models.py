@@ -10,6 +10,8 @@ class User(Base):
     id = Column(String(36), primary_key=True, index=True)  # UUID as string
     email = Column(String, unique=True, index=True, nullable=False)
     hashed_password = Column(String, nullable=True)  # Nullable for Google-only users
+    name = Column(String, nullable=True)  # User's full name
+    class_name = Column(String, nullable=True)  # Class name for students (e.g., "1-A")
     role = Column(Integer, nullable=False)  # 0: Student, 1: Teacher, 2: Admin
     is_active = Column(Boolean, default=True, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
